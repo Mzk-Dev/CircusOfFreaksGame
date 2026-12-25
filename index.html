@@ -1,0 +1,71 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Circus of Freaks</title>
+<meta name="claude:search" content="Сайт игры Circus of Freaks: 2D action-platformer про цирк уродов. Трейлер, 12 героев с анимациями, локации и маршрут гастролей по столицам Европы.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1b0f1d;--paper:#e9d3a1;--blood:#b3202a;--bulb:#ffc247}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--paper);font:17px/1.55 Rubik,Arial,sans-serif}
+h1,h2{font-family:'Rubik Wet Paint',Impact,sans-serif;font-weight:400;line-height:1}
+h1{font-size:clamp(54px,11vw,150px);color:var(--bulb);text-shadow:5px 6px 0 var(--blood)}
+h2{font-size:clamp(34px,5vw,60px);margin-bottom:24px}
+a{color:inherit}button{font:700 16px Rubik,Arial,sans-serif;cursor:pointer;border:2px solid var(--paper);background:#1b0f1dcc;color:var(--paper);padding:11px 18px}
+button:hover,button[aria-pressed=true],.go{background:var(--blood);border-color:var(--bulb)}:focus-visible{outline:3px solid var(--bulb);outline-offset:3px}
+#top{min-height:100vh;min-height:max(100svh,620px);position:relative;display:flex;flex-direction:column;justify-content:center;padding:100px 6vw 190px;background:url(circus.webp) center/cover;transition:background-image .4s}
+#top:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#120812e6,#12081255 70%,#12081222)}
+#top>*{position:relative}
+nav{position:absolute;top:0;left:6vw;right:6vw;display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:20px 0}
+nav a{text-decoration:none}nav a:hover{color:var(--bulb)}nav button{margin-left:auto}
+#top p{font-size:21px;max-width:34ch;margin:22px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.s{width:192px;height:160px;background-size:1536px 320px;image-rendering:pixelated;animation:run .8s steps(8) infinite;flex:none}
+@keyframes run{from{background-position-x:0}to{background-position-x:-1536px}}
+#troupe{position:absolute;bottom:0;left:0;right:0;height:170px;overflow:hidden;pointer-events:none}
+#troupe .s{position:absolute;bottom:4px;background-position-y:-160px;animation:run .8s steps(8) infinite,cross 36s linear infinite}
+@keyframes cross{from{left:-200px}to{left:100%}}
+section{padding:80px 6vw;max-width:1300px;margin:auto}
+video{width:100%;border:8px solid var(--blood);background:#000;display:block}
+#stage{display:flex;gap:30px;align-items:center;flex-wrap:wrap;justify-content:center;background:radial-gradient(ellipse at 40% 40%,#6b2a35,transparent 65%);min-height:360px}
+#big{zoom:2}
+#info{min-width:240px}#info b{display:block;font:400 40px/1.1 'Rubik Wet Paint',Impact;color:var(--bulb);margin-bottom:8px}#info button{margin-top:16px}
+#cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#cast button{padding:0 0 8px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+#cast .s{animation:none;margin:0 -21px}#cast button:hover .s{animation:run .8s steps(8) infinite}
+.poster{background:var(--paper);color:var(--night);max-width:none;padding-inline:max(6vw,calc(50% - 570px))}
+ol{display:flex;flex-wrap:wrap;list-style-position:inside;gap:10px;padding:0;margin-top:20px}
+li{border:2px solid var(--blood);padding:8px 14px;font-weight:700}
+footer{text-align:center;padding:40px 6vw}
+@media(max-width:600px){#big{zoom:1.4}nav{gap:14px}nav button{margin-left:0}#info{min-width:0;text-align:center}}
+@media(prefers-reduced-motion:reduce){.s,#troupe .s{animation:none!important}#troupe .s{left:var(--x)}html{scroll-behavior:auto}}
+</style></head><body>
+<header id="top">
+<nav><a href="#film">Трейлер</a><a href="#heroes">Труппа</a><a href="#tour">Гастроли</a><button id="snd" aria-pressed="false">Включить музыку</button></nav>
+<h1>Circus<br>of Freaks</h1>
+<p>Мясной хоррор-цирк выезжает на гастроли. Прыгай, стреляй и разноси всё вокруг.</p>
+<div class="row"><button class="go" onclick="film.scrollIntoView();v.play()">Смотреть трейлер</button></div>
+<div class="row" id="places" style="margin-top:34px" aria-label="Фон"></div>
+<div id="troupe"></div>
+</header>
+<main>
+<section id="film"><h2>Трейлер</h2><video id="v" src="intro.mp4" controls playsinline preload="metadata"></video></section>
+<section id="heroes"><h2>12 артистов труппы</h2>
+<div id="stage"><div class="s" id="big"></div><div id="info" aria-live="polite"><b></b><span></span><br><button id="mode">Пусть бежит</button></div></div>
+<div id="cast"></div></section>
+<section class="poster" id="tour"><h2>Гастроли по Европе</h2>
+<p>10 уровней по мотивам классических run-and-gun: острова над кислотой, дома с подвалами, туннели, заводы и крепости. Почти всё вокруг разрушается. Локальный кооператив на двоих сейчас в разработке.</p>
+<ol><li>Bratislava<li>Vienna<li>Prague<li>Berlin<li>Copenhagen<li>Oslo<li>Stockholm<li>Helsinki<li>Tallinn<li>Riga<li>Vilnius</ol></section>
+</main>
+<footer>Circus of Freaks. Игра в разработке, сделана на Godot.</footer>
+<audio id="a" src="music.mp3" loop preload="none"></audio>
+<script>
+const $=s=>document.querySelector(s),el=(t,p)=>p.appendChild(document.createElement(t));
+const H=[['wheel','Wheel-Ram','Таран'],['blind','Blind Genius','Рой дронов'],['chef','Chef-Incendiary','Горящее масло'],['sapper','Sticky Sapper','Плевок с лица'],['hands','Hand-Hand','Захват'],['assshooter','AssShooter','Газовый прыжок'],['backward','Backward','Удар назад'],['aquarium','Aquarium','Пиранья'],['sniffer','Sniffer','Мощный вдох'],['pupeye','Pup-Eye','Лазер с зарядкой'],['kishkomet','Kishkomet','Гарпун'],['schizo','Schizofrend','Залп в обе стороны']];
+const big=$('#big');let run=false;
+function pick(i){const[id,n,s]=H[i];big.style.backgroundImage=`url(${id}.png)`;$('#info b').textContent=n;$('#info span').textContent='Суперудар: '+s;document.querySelectorAll('#cast button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j))}
+H.forEach(([id,n],i)=>{const b=el('button',$('#cast'));b.innerHTML=`<div class="s" style="background-image:url(${id}.png)"></div>${n}`;b.onclick=()=>{pick(i);$('#stage').scrollIntoView({block:'nearest'})}});pick(0);
+$('#mode').onclick=e=>{run=!run;big.style.backgroundPositionY=run?'-160px':'0';e.target.textContent=run?'Пусть стоит':'Пусть бежит'};
+[0,5,2,7,11,9].forEach((h,i)=>{const d=el('div',$('#troupe'));d.className='s';d.style.backgroundImage=`url(${H[h][0]}.png)`;d.style.animationDelay=`0s,${-i*6}s`;d.style.setProperty('--x',i*17+'%')});
+[['circus','Цирк'],['jungle','Джунгли'],['mine','Шахта'],['towers','Башни']].forEach(([f,n],i)=>{const b=el('button',$('#places'));b.textContent=n;b.setAttribute('aria-pressed',!i);b.onclick=()=>{$('#top').style.backgroundImage=`url(${f}.webp)`;[...$('#places').children].forEach(x=>x.setAttribute('aria-pressed',x==b))}});
+const a=$('#a'),snd=$('#snd'),v=$('#v');
+const sync=()=>{snd.textContent=a.paused?'Включить музыку':'Выключить музыку';snd.setAttribute('aria-pressed',!a.paused)};
+a.onplay=a.onpause=sync;snd.onclick=()=>a.paused?a.play():a.pause();v.onplay=()=>a.pause();
+</script></body></html>
